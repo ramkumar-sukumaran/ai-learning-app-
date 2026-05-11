@@ -1,0 +1,102 @@
+.step-card {
+  display: flex;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  /* GSAP controls opacity/transform — no CSS transitions here */
+
+  @media (max-width: 600px) { flex-direction: column; gap: var(--space-md); }
+
+  &__number {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: var(--glow-primary);
+  }
+
+  &__body { flex: 1; display: flex; flex-direction: column; gap: var(--space-md); }
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  &__text {
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin: 0;
+
+    &--expert {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--accent-primary);
+    }
+  }
+
+  &__animation {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    min-height: 200px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:empty { display: none; }
+  }
+
+  &__callout {
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    background: rgba(16, 245, 165, 0.07);
+    border: 1px solid rgba(16, 245, 165, 0.2);
+    border-radius: var(--radius-md);
+
+    &-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+
+    p { color: var(--text-secondary); font-size: 0.9rem; margin: 0; }
+  }
+
+  &__expert-slot:empty { display: none; }
+
+  &__formula {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md) var(--space-lg);
+    background: rgba(108, 99, 255, 0.06);
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  &__formula-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+
+  &__formula-body {
+    color: var(--text-primary);
+    // KaTeX display mode centres by default — align left inside the card
+    .katex-display { margin: 0; text-align: left; }
+    .katex { font-size: 1.1rem; }
+  }
+}

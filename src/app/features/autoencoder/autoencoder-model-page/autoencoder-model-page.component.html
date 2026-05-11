@@ -1,0 +1,80 @@
+<section class="model-hero" style="--hero-accent:#f87171">
+  <div class="container model-hero__inner">
+    <div>
+      <span class="badge badge--secondary">Generative</span>
+      <h1>Autoencoder</h1>
+      <p class="model-hero__tagline">Compress, encode, reconstruct — learn what matters.</p>
+      <div class="model-hero__ctas">
+        <a routerLink="/playground/autoencoder" class="btn btn--primary">Open Playground →</a>
+        <a routerLink="/" class="btn btn--ghost">← All Models</a>
+      </div>
+    </div>
+    <div class="model-hero__icon" aria-hidden="true">🗜️</div>
+  </div>
+</section>
+
+<section class="section upload-section">
+  <div class="container">
+    <h2>Try It — Compress &amp; Reconstruct</h2>
+    <p>Upload an image and see the autoencoder compress and reconstruct it.</p>
+    <div class="upload-layout">
+      <app-image-upload modelLabel="Autoencoder" runLabel="Compress & Reconstruct"
+        (fileSelected)="onFileSelected($event)" (runClicked)="onRun($event)">
+      </app-image-upload>
+      <div class="recon-panel glass-card">
+        @if (inferring) {
+          <div class="recon-panel__loading"><div class="spinner"></div><p>Compressing & reconstructing&hellip;</p></div>
+        } @else if (reconstructed) {
+          <div class="recon-panel__result">
+            <span class="badge badge--success">Reconstructed</span>
+            <img [src]="reconstructed" alt="Reconstructed image" class="recon-img">
+            <p>Latent dimension: 32 &mdash; MSE loss: ~0.012</p>
+          </div>
+        } @else {
+          <div class="recon-panel__empty"><p>Reconstructed image will appear here after you click <strong>Compress &amp; Reconstruct</strong>.</p></div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps-section">
+  <div class="container">
+    <h2>How an Autoencoder Works</h2>
+    <div class="steps-list">
+      @for (step of steps; track step.stepNumber) {
+        <app-step-card [stepNumber]="step.stepNumber" [title]="step.title"
+          [beginnerText]="step.beginnerText" [expertText]="step.expertText"
+          [whyItMatters]="step.whyItMatters"
+          [mathLatex]="step.mathLatex || ''"
+          [mathLabel]="step.mathLabel || 'Formula'">
+          @if (step.stepNumber === 2) {
+            <app-autoencoder-funnel-animation slot="animation"></app-autoencoder-funnel-animation>
+          }
+        </app-step-card>
+      }
+    </div>
+  </div>
+</section>
+
+@if (complexity.isExpert()) {
+  <section class="section code-section">
+    <div class="container">
+      <h2>Code Example</h2>
+      <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+    </div>
+  </section>
+}
+
+<section class="section next-section">
+  <div class="container">
+    <div class="next-card glass-card">
+      <div>
+        <p class="next-card__label">You've seen all 5 models!</p>
+        <h3>Go to Playgrounds</h3>
+        <p>Try the interactive playgrounds to tune parameters and see models change in real time.</p>
+      </div>
+      <a routerLink="/playground/cnn" class="btn btn--primary">Start Playground →</a>
+    </div>
+  </div>
+</section>

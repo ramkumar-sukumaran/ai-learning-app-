@@ -1,0 +1,41 @@
+<div class="playground">
+  <div class="playground__header">
+    <div class="container">
+      <a routerLink="/models/transformer" class="back-link">← Transformer Model</a>
+      <h1>Transformer Playground</h1>
+      <p>Tune heads and dimensions — watch the attention heatmap update.</p>
+    </div>
+  </div>
+  <div class="container playground__body">
+    <app-playground-param-panel [params]="params()" (paramChange)="onParamChange($event)" (reset)="onReset()" (run)="onRun()"></app-playground-param-panel>
+    <div class="playground__viz">
+      <div class="glass-card heatmap-card">
+        <h3>Attention Heatmap</h3>
+        <p class="heatmap-hint">Darker = more attention between tokens</p>
+        @if (running()) { <div class="spinner"></div> }
+        @else {
+          <div class="heatmap">
+            <div class="heatmap__row heatmap__row--header">
+              <div class="heatmap__cell heatmap__label"></div>
+              @for (t of tokens; track t) { <div class="heatmap__cell heatmap__label">{{ t }}</div> }
+            </div>
+            @for (row of attentionMatrix; track $index) {
+              <div class="heatmap__row">
+                <div class="heatmap__cell heatmap__label">{{ tokens[$index] }}</div>
+                @for (val of row; track $index) {
+                  <div class="heatmap__cell" [style.background]="cellColor(val)" [title]="cellOpacity(val)"></div>
+                }
+              </div>
+            }
+          </div>
+          <p class="output-text">{{ output() }}</p>
+        }
+      </div>
+    </div>
+    @if (complexity.isExpert()) {
+      <div class="playground__code">
+        <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+      </div>
+    }
+  </div>
+</div>

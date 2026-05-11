@@ -1,0 +1,61 @@
+.math-term {
+  display: inline;
+  position: relative;
+
+  &--expert {
+    border-bottom: 1px dashed var(--accent-primary);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+
+    &:hover { color: var(--accent-primary); }
+  }
+
+  &--pinned { color: var(--accent-primary); }
+
+  &__popover {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    min-width: 200px;
+    max-width: 340px;
+    padding: var(--space-md);
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+    box-shadow: var(--glow-primary), var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    white-space: normal;
+    pointer-events: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--accent-primary);
+    }
+  }
+
+  &__popover-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+  }
+
+  &__popover-latex {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--text-primary);
+
+    // KaTeX inline sizing
+    .katex { font-size: 1em; }
+  }
+}

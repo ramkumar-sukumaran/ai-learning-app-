@@ -1,0 +1,43 @@
+<div class="step-card" [class.step-card--visible]="visible()">
+  <div class="step-card__number">{{ stepNumber }}</div>
+
+  <div class="step-card__body">
+    <h3 class="step-card__title">{{ title }}</h3>
+
+    <!-- Beginner explanation (always shown) -->
+    <p class="step-card__text">{{ beginnerText }}</p>
+
+    <!-- Expert prose detail -->
+    @if (complexity.isExpert() && expertText) {
+      <p class="step-card__text step-card__text--expert">{{ expertText }}</p>
+    }
+
+    <!-- KaTeX rendered formula block (Expert only) -->
+    @if (complexity.isExpert() && renderedMath) {
+      <div class="step-card__formula">
+        <span class="step-card__formula-label">{{ mathLabel }}</span>
+        <div class="step-card__formula-body" [innerHTML]="renderedMath"></div>
+      </div>
+    }
+
+    <!-- Animation slot -->
+    <div class="step-card__animation">
+      <ng-content select="[slot=animation]"></ng-content>
+    </div>
+
+    <!-- "Why it matters" callout -->
+    @if (whyItMatters) {
+      <div class="step-card__callout">
+        <span class="step-card__callout-icon" aria-hidden="true">💡</span>
+        <p>{{ whyItMatters }}</p>
+      </div>
+    }
+
+    <!-- Rich expert content slot — use for inline <app-math-term> hover terms -->
+    @if (complexity.isExpert()) {
+      <div class="step-card__expert-slot">
+        <ng-content select="[slot=expert]"></ng-content>
+      </div>
+    }
+  </div>
+</div>

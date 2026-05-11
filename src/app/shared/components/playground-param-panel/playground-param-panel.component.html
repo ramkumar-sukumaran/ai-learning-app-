@@ -1,0 +1,68 @@
+<aside class="param-panel" [class.param-panel--collapsed]="collapsed()">
+  <div class="param-panel__header">
+    <h3 class="param-panel__title">Parameters</h3>
+    <button class="param-panel__collapse-btn"
+            (click)="collapsed.update(c => !c)"
+            [attr.aria-label]="collapsed() ? 'Expand parameters' : 'Collapse parameters'">
+      {{ collapsed() ? '›' : '‹' }}
+    </button>
+  </div>
+
+  @if (!collapsed()) {
+    <div class="param-panel__body">
+      @for (param of params; track param.key) {
+        <div class="param-panel__item">
+          @if (isSlider(param)) {
+            <div class="param-panel__label-row">
+              <label [for]="param.key" class="param-panel__label">{{ param.label }}</label>
+              <span class="param-panel__value">{{ param.value }}{{ param.unit ?? '' }}</span>
+            </div>
+            <input [id]="param.key"
+                   type="range"
+                   class="param-panel__slider"
+                   [min]="param.min"
+                   [max]="param.max"
+                   [step]="param.step"
+                   [value]="param.value"
+                   (input)="onSliderChange(param, +$any($event.target).value)">
+          }
+
+          @if (isSelect(param)) {
+            <label [for]="param.key" class="param-panel__label">{{ param.label }}</label>
+            <select [id]="param.key"
+                    class="param-panel__select"
+                    [value]="param.value"
+                    (change)="onSelectChange(param, $any($event.target).value)">
+              @for (opt of param.options; track opt.value) {
+                <option [value]="opt.value">{{ opt.label }}</option>
+              }
+            </select>
+          }
+
+          @if (isToggle(param)) {
+            <div class="param-panel__toggle-row">
+              <label [for]="param.key" class="param-panel__label">{{ param.label }}</label>
+              <button class="param-panel__toggle-btn"
+                      [id]="param.key"
+                      [class.param-panel__toggle-btn--on]="param.value"
+                      [attr.aria-pressed]="param.value"
+                      (click)="onToggleChange(param, !param.value)">
+                {{ param.value ? 'ON' : 'OFF' }}
+              </button>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="param-panel__actions">
+        <button class="btn btn--ghost param-panel__btn" (click)="reset.emit()">Reset</button>
+        <button class="btn btn--primary param-panel__btn" (click)="run.emit()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Run
+        </button>
+      </div>
+    </div>
+  }
+</aside>

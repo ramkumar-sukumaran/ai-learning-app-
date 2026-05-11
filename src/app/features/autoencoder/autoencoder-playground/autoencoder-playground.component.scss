@@ -1,0 +1,17 @@
+.playground {
+  &__header { background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: var(--space-xl) 0; }
+  &__body { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-xl); padding: var(--space-xl) 0; align-items: start; @media (max-width:900px) { grid-template-columns:1fr; } }
+  &__viz { display: flex; flex-direction: column; gap: var(--space-lg); }
+  &__code { grid-column: 1 / -1; }
+}
+.back-link { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; display: block; margin-bottom: var(--space-xs); &:hover { color: var(--accent-danger); } }
+.result-card { padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); min-height: 160px; justify-content: center; }
+.metric { display: flex; align-items: center; justify-content: space-between; }
+.metric__label { font-size: 0.85rem; color: var(--text-secondary); }
+.metric__value { font-size: 1.5rem; font-weight: 700; font-family: var(--font-mono); color: var(--accent-danger); }
+.quality-bar { height: 8px; background: var(--bg-surface); border-radius: 4px; overflow: hidden; }
+.quality-bar__fill { height: 100%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-success)); border-radius: 4px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.quality-label { font-size: 0.85rem; color: var(--text-muted); }
+.placeholder { color: var(--text-muted); font-size: 0.9rem; text-align: center; }
+.spinner { width: 32px; height: 32px; border: 3px solid var(--border-color); border-top-color: var(--accent-danger); border-radius: 50%; animation: spin 0.8s linear infinite; align-self: center; }
+@keyframes spin { to { transform: rotate(360deg); } }

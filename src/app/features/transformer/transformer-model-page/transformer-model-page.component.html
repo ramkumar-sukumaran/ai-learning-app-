@@ -1,0 +1,55 @@
+<section class="model-hero" style="--hero-accent:#10f5a5">
+  <div class="container model-hero__inner">
+    <div>
+      <span class="badge badge--success">Attention-based</span>
+      <h1>Transformer</h1>
+      <p class="model-hero__tagline">Attention is all you need — parallel, scalable, powerful.</p>
+      <div class="model-hero__ctas">
+        <a routerLink="/playground/transformer" class="btn btn--primary">Open Playground →</a>
+        <a routerLink="/" class="btn btn--ghost">← All Models</a>
+      </div>
+    </div>
+    <div class="model-hero__icon" aria-hidden="true">⚡</div>
+  </div>
+</section>
+
+<section class="section steps-section">
+  <div class="container">
+    <h2>How the Transformer Works</h2>
+    <div class="steps-list">
+      @for (step of steps; track step.stepNumber) {
+        <app-step-card [stepNumber]="step.stepNumber" [title]="step.title"
+          [beginnerText]="step.beginnerText" [expertText]="step.expertText"
+          [whyItMatters]="step.whyItMatters"
+          [mathLatex]="step.mathLatex || ''"
+          [mathLabel]="step.mathLabel || 'Formula'">
+          @if (step.stepNumber === 3) {
+            <app-attention-animation slot="animation"></app-attention-animation>
+          }
+        </app-step-card>
+      }
+    </div>
+  </div>
+</section>
+
+@if (complexity.isExpert()) {
+  <section class="section code-section">
+    <div class="container">
+      <h2>Code Example</h2>
+      <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+    </div>
+  </section>
+}
+
+<section class="section next-section">
+  <div class="container">
+    <div class="next-card glass-card">
+      <div>
+        <p class="next-card__label">Next Model</p>
+        <h3>GAN</h3>
+        <p>Explore generative adversarial networks — two neural networks in competition.</p>
+      </div>
+      <a routerLink="/models/gan" class="btn btn--primary">Explore GAN →</a>
+    </div>
+  </div>
+</section>

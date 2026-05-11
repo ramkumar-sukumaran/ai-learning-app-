@@ -1,0 +1,78 @@
+.code-snippet {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  background: #0d1117; // github dark, regardless of theme
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid var(--border-color);
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  &__tabs {
+    display: flex;
+    gap: 2px;
+  }
+
+  &__tab {
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: none;
+    color: #6b7280;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    &--active {
+      background: rgba(108, 99, 255, 0.2);
+      color: var(--accent-primary);
+    }
+
+    &:hover:not(&--active) { background: rgba(255,255,255,0.06); color: #9ca3af; }
+  }
+
+  &__actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-left: auto;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    color: #6b7280;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    &:hover { color: #e2e8f0; border-color: rgba(255,255,255,0.2); }
+  }
+
+  &__body { overflow-x: auto; }
+
+  &__pre {
+    margin: 0;
+    padding: var(--space-lg);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow: visible;
+
+    code { background: transparent; padding: 0; font-size: inherit; }
+  }
+}

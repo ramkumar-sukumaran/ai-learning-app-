@@ -1,0 +1,35 @@
+<div class="playground">
+  <div class="playground__header">
+    <div class="container">
+      <a routerLink="/models/autoencoder" class="back-link">← Autoencoder Model</a>
+      <h1>Autoencoder Playground</h1>
+      <p>Tune latent dimensions and depth — see how compression quality changes.</p>
+    </div>
+  </div>
+  <div class="container playground__body">
+    <app-playground-param-panel [params]="params()" (paramChange)="onParamChange($event)" (reset)="onReset()" (run)="onRun()"></app-playground-param-panel>
+    <div class="playground__viz">
+      <div class="glass-card result-card">
+        <h3>Reconstruction Quality</h3>
+        @if (running()) { <div class="spinner"></div> }
+        @else if (mseLoss() !== null) {
+          <div class="metric">
+            <span class="metric__label">MSE Loss</span>
+            <span class="metric__value">{{ mseLoss()!.toFixed(4) }}</span>
+          </div>
+          <div class="quality-bar">
+            <div class="quality-bar__fill" [style.width]="(1 - mseLoss()! / 0.15) * 100 + '%'"></div>
+          </div>
+          <p class="quality-label">{{ mseLoss()! < 0.05 ? 'Excellent reconstruction' : mseLoss()! < 0.1 ? 'Good reconstruction' : 'High compression loss' }}</p>
+        } @else {
+          <p class="placeholder">Click Run to evaluate reconstruction quality.</p>
+        }
+      </div>
+    </div>
+    @if (complexity.isExpert()) {
+      <div class="playground__code">
+        <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+      </div>
+    }
+  </div>
+</div>

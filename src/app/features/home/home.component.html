@@ -1,0 +1,85 @@
+<!-- ─── Hero ──────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <canvas #heroCanvas class="hero__canvas"></canvas>
+  </div>
+  <div class="container hero__content">
+    <span class="badge badge--primary hero__badge">Interactive AI Education</span>
+    <h1 class="hero__title">
+      Understand AI<br>
+      <span class="gradient-text">From the Inside Out</span>
+    </h1>
+    <p class="hero__subtitle">
+      Step-by-step animations, interactive playgrounds, real math &mdash;
+      no jargon required. Pick a model and start learning.
+    </p>
+    <div class="hero__ctas">
+      <a routerLink="/models/cnn" class="btn btn--primary">Explore Models →</a>
+      <a routerLink="/playground/cnn" class="btn btn--secondary">Open Playground</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Model Cards ───────────────────────────────────────────────────────── -->
+<section class="section models-section">
+  <div class="container">
+    <h2 class="section-title gradient-text">Choose a Model</h2>
+    <p class="section-sub">Five architectures, fully visualised — from pixels to predictions.</p>
+
+    <div class="models-grid">
+      @for (model of models; track model.id) {
+        <a class="model-card glass-card"
+           [routerLink]="model.route"
+           [style.--card-accent]="model.accent">
+          <div class="model-card__icon" [style.color]="model.accent">{{ model.icon }}</div>
+          <h3 class="model-card__name">{{ model.label }}</h3>
+          <p class="model-card__tagline">{{ model.tagline }}</p>
+          <span class="badge {{ model.difficultyClass }}">{{ model.difficulty }}</span>
+          <span class="model-card__arrow">Explore →</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ─── How It Works ──────────────────────────────────────────────────────── -->
+<section class="section how-section">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-step__num">1</div>
+        <h4>Upload</h4>
+        <p>Drop an image (or text) into the model panel — any JPG, PNG, or WebP.</p>
+      </div>
+      <div class="how-step__connector" aria-hidden="true"></div>
+      <div class="how-step">
+        <div class="how-step__num">2</div>
+        <h4>Visualise</h4>
+        <p>Watch the model process your input layer by layer, step by step, in real time.</p>
+      </div>
+      <div class="how-step__connector" aria-hidden="true"></div>
+      <div class="how-step">
+        <div class="how-step__num">3</div>
+        <h4>Understand</h4>
+        <p>Read plain-English explanations, hover for equations, and tweak parameters in the playground.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Feature Highlights ────────────────────────────────────────────────── -->
+<section class="section features-section">
+  <div class="container">
+    <h2 class="section-title">Everything You Need</h2>
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card glass-card">
+          <span class="feature-card__icon" aria-hidden="true">{{ f.icon }}</span>
+          <h4 class="feature-card__title">{{ f.title }}</h4>
+          <p class="feature-card__desc">{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

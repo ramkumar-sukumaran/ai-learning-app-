@@ -1,0 +1,22 @@
+.playground {
+  &__header { background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: var(--space-xl) 0; }
+  &__body { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-xl); padding: var(--space-xl) 0; align-items: start; @media (max-width:900px) { grid-template-columns:1fr; } }
+  &__viz { display: flex; flex-direction: column; gap: var(--space-lg); }
+  &__code { grid-column: 1 / -1; }
+}
+.back-link { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; display: block; margin-bottom: var(--space-xs); &:hover { color: var(--accent-success); } }
+.heatmap-card { padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); }
+.heatmap-hint { font-size: 0.8rem; color: var(--text-muted); }
+.heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  &__row { display: flex; gap: 2px; align-items: center; }
+  &__row--header .heatmap__cell { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); }
+  &__cell { width: 52px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; transition: background var(--transition-fast); }
+  &__label { background: transparent; font-size: 0.75rem; color: var(--text-secondary); width: 56px; }
+}
+.output-text { font-size: 0.85rem; color: var(--text-muted); font-family: var(--font-mono); }
+.spinner { width: 32px; height: 32px; border: 3px solid var(--border-color); border-top-color: var(--accent-success); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

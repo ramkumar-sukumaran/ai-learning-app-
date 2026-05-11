@@ -1,0 +1,217 @@
+<!-- ─── Hero ──────────────────────────────────────────────────────── -->
+<section class="model-hero" style="--hero-accent:#6c63ff">
+  <div class="container model-hero__inner">
+    <div class="model-hero__text">
+      <span class="badge badge--primary">Foundational</span>
+      <h1>Convolutional Neural Network</h1>
+      <p class="model-hero__tagline">Teaching machines to see — layer by layer.</p>
+      <div class="model-hero__ctas">
+        <a routerLink="/playground/cnn" class="btn btn--primary">Open Playground →</a>
+        <a routerLink="/" class="btn btn--ghost">← All Models</a>
+      </div>
+    </div>
+    <div class="model-hero__icon" aria-hidden="true">👁️</div>
+  </div>
+</section>
+
+<!-- ─── Image Upload ──────────────────────────────────────────────── -->
+<section class="section upload-section">
+  <div class="container">
+    <h2>Try It With Your Own Image</h2>
+    <p>Upload any image and watch the CNN classify it &mdash; step by step.</p>
+    <div class="upload-layout">
+      <app-image-upload
+        modelLabel="CNN"
+        runLabel="Classify Image"
+        (fileSelected)="onFileSelected($event)"
+        (runClicked)="onRun($event)">
+      </app-image-upload>
+
+      <div class="inference-panel glass-card">
+        @switch (inference.state()) {
+          @case ('loading-model') {
+            <div class="inference-panel__loading">
+              <div class="spinner"></div>
+              <div class="inference-panel__loading-text">
+                <p>Loading MobileNet v2&hellip;</p>
+                <p class="inference-panel__loading-hint">Initialising TF.js backend &amp; downloading weights (~16 MB, first run only)</p>
+              </div>
+            </div>
+          }
+          @case ('running') {
+            <div class="inference-panel__loading">
+              <div class="spinner"></div>
+              <p>Classifying with {{ inference.backendName() || 'TF.js' }}&hellip;</p>
+            </div>
+          }
+          @case ('done') {
+            <div class="inference-panel__result">
+              <div class="inference-panel__result-header">
+                <span class="badge badge--success">Top 5 Predictions</span>
+                <span class="inference-backend">via {{ inference.backendName() }}</span>
+              </div>
+              <ul class="prediction-list">
+                @for (pred of inference.predictions(); track pred.className) {
+                  <li class="prediction-item">
+                    <div class="prediction-item__header">
+                      <span class="prediction-item__label">{{ pred.className }}</span>
+                      <span class="prediction-item__pct">{{ (pred.probability * 100).toFixed(1) }}%</span>
+                    </div>
+                    <div class="prediction-item__bar-bg">
+                      <div class="prediction-item__bar"
+                           [style.width.%]="pred.probability * 100"
+                           [class.prediction-item__bar--top]="$first">
+                      </div>
+                    </div>
+                  </li>
+                }
+              </ul>
+              <p class="inference-credit">MobileNet v2 &middot; TensorFlow.js &middot; runs entirely in your browser &middot; no data leaves your device</p>
+            </div>
+          }
+          @case ('error') {
+            <div class="inference-panel__error">
+              <span class="inference-panel__error-icon">&#9888;</span>
+              <div>
+                <p class="inference-panel__error-msg">{{ inference.errorMsg() }}</p>
+                <p class="inference-panel__error-hint">Try a smaller image, or check your browser supports WebGL.</p>
+              </div>
+            </div>
+          }
+          @default {
+            <div class="inference-panel__empty">
+              <span class="inference-panel__empty-icon">&#128444;</span>
+              <p>Upload an image and click <strong>Classify Image</strong> to run MobileNet v2 in your browser.</p>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Per-Image Pipeline Visualization ─────────────────────────── -->
+@if (uploadResult) {
+  <section class="section pipeline-section">
+    <div class="container">
+      <h2>Your Image Through the CNN</h2>
+      <p>Watch how your photo is processed &mdash; from raw pixels to class probabilities. Each panel animates a different stage of the network.</p>
+      <app-cnn-pipeline-visualization
+        [imageDataUrl]="uploadResult.dataUrl"
+        [predictions]="inference.predictions()">
+      </app-cnn-pipeline-visualization>
+    </div>
+  </section>
+}
+
+<!-- ─── Step-by-Step Walkthrough ─────────────────────────────────── -->
+<section class="section steps-section">
+  <div class="container">
+    <h2>How a CNN Works</h2>
+    <p>Scroll through each step &mdash; animations play as they enter view.
+      @if (complexity.isExpert()) {
+        <span class="math-hint">Hover underlined terms for KaTeX formulas.</span>
+      }
+    </p>
+
+    <div class="steps-list">
+      @for (step of steps; track step.stepNumber) {
+        <app-step-card
+          [stepNumber]="step.stepNumber"
+          [title]="step.title"
+          [beginnerText]="step.beginnerText"
+          [expertText]="step.expertText"
+          [whyItMatters]="step.whyItMatters"
+          [mathLatex]="step.mathLatex || ''"
+          [mathLabel]="step.mathLabel || 'Formula'">
+
+          <!-- Convolution animation on step 2 -->
+          @if (step.stepNumber === 2) {
+            <app-cnn-conv-animation slot="animation"></app-cnn-conv-animation>
+          }
+
+          <!-- Inline math hover terms (Expert slot) -->
+          @if (step.stepNumber === 2) {
+            <p slot="expert" class="step-card__inline-math">
+              The kernel slides with
+              <app-math-term latex="s" label="Stride s — pixels the filter jumps per step">stride</app-math-term>
+              &nbsp;pixels per step, producing an output of size
+              <app-math-term latex="\left\lfloor\frac{W - K}{s}\right\rfloor + 1" label="Output width after convolution">⌊(W−K)/s⌋+1</app-math-term>.
+            </p>
+          }
+          @if (step.stepNumber === 3) {
+            <p slot="expert" class="step-card__inline-math">
+              <app-math-term latex="\text{ReLU}(x) = \max(0,x)" label="Rectified Linear Unit">ReLU</app-math-term>
+              has gradient 1 for x&gt;0 and 0 otherwise — avoiding the
+              <app-math-term latex="\frac{\partial \mathcal{L}}{\partial x} \to 0 \text{ as layers grow}" label="Vanishing Gradient Problem">vanishing gradient</app-math-term>
+              that plagues sigmoid and tanh.
+            </p>
+          }
+          @if (step.stepNumber === 7) {
+            <p slot="expert" class="step-card__inline-math">
+              Training minimises
+              <app-math-term latex="\mathcal{L} = -\sum_k y_k \log P(k)" label="Cross-Entropy Loss">cross-entropy loss</app-math-term>
+              via
+              <app-math-term latex="\theta \leftarrow \theta - \eta\,\nabla_\theta\mathcal{L}" label="Gradient Descent Update Rule">gradient descent</app-math-term>.
+            </p>
+          }
+
+        </app-step-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ─── Code Examples (Expert only) ──────────────────────────────── -->
+@if (complexity.isExpert()) {
+  <section class="section code-section">
+    <div class="container">
+      <h2>Code Examples</h2>
+      <p>Pick your framework &mdash; all three snippets build the same architecture.</p>
+      <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+    </div>
+  </section>
+}
+
+<!-- ─── Use Cases ─────────────────────────────────────────────────── -->
+<section class="section use-cases-section">
+  <div class="container">
+    <h2>Real-World Use Cases</h2>
+    <div class="use-cases-grid">
+      <div class="use-case-card glass-card">
+        <span class="use-case-card__icon">🏥</span>
+        <h4>Medical Imaging</h4>
+        <p>Detecting tumours, diabetic retinopathy, and COVID-19 from X-rays and CT scans.</p>
+      </div>
+      <div class="use-case-card glass-card">
+        <span class="use-case-card__icon">🚗</span>
+        <h4>Autonomous Driving</h4>
+        <p>Identifying pedestrians, traffic signs, and lane markings in real-time video.</p>
+      </div>
+      <div class="use-case-card glass-card">
+        <span class="use-case-card__icon">📱</span>
+        <h4>Face Unlock</h4>
+        <p>Verifying user identity from a front-facing camera in under 100ms.</p>
+      </div>
+      <div class="use-case-card glass-card">
+        <span class="use-case-card__icon">🔬</span>
+        <h4>Scientific Research</h4>
+        <p>Classifying galaxies, identifying proteins, and analysing satellite imagery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Next Model ────────────────────────────────────────────────── -->
+<section class="section next-section">
+  <div class="container">
+    <div class="next-card glass-card">
+      <div>
+        <p class="next-card__label">Next Model</p>
+        <h3>RNN / LSTM</h3>
+        <p>Learn how neural networks handle sequences — language, time series, audio.</p>
+      </div>
+      <a routerLink="/models/rnn" class="btn btn--primary">Explore RNN →</a>
+    </div>
+  </div>
+</section>

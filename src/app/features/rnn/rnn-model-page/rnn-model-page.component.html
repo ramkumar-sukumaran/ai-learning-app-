@@ -1,0 +1,58 @@
+<section class="model-hero" style="--hero-accent:#00d4ff">
+  <div class="container model-hero__inner">
+    <div>
+      <span class="badge badge--secondary">Sequential</span>
+      <h1>RNN / LSTM</h1>
+      <p class="model-hero__tagline">Memory for sequences — language, audio, and time series.</p>
+      <div class="model-hero__ctas">
+        <a routerLink="/playground/rnn" class="btn btn--primary">Open Playground →</a>
+        <a routerLink="/" class="btn btn--ghost">← All Models</a>
+      </div>
+    </div>
+    <div class="model-hero__icon" aria-hidden="true">🔁</div>
+  </div>
+</section>
+
+<section class="section steps-section">
+  <div class="container">
+    <h2>How RNN / LSTM Works</h2>
+    <div class="steps-list">
+      @for (step of steps; track step.stepNumber) {
+        <app-step-card
+          [stepNumber]="step.stepNumber"
+          [title]="step.title"
+          [beginnerText]="step.beginnerText"
+          [expertText]="step.expertText"
+          [whyItMatters]="step.whyItMatters"
+          [mathLatex]="step.mathLatex || ''"
+          [mathLabel]="step.mathLabel || 'Formula'">
+          @if (step.stepNumber === 2) {
+            <app-rnn-hidden-state-animation slot="animation"></app-rnn-hidden-state-animation>
+          }
+        </app-step-card>
+      }
+    </div>
+  </div>
+</section>
+
+@if (complexity.isExpert()) {
+  <section class="section code-section">
+    <div class="container">
+      <h2>Code Example</h2>
+      <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+    </div>
+  </section>
+}
+
+<section class="section next-section">
+  <div class="container">
+    <div class="next-card glass-card">
+      <div>
+        <p class="next-card__label">Next Model</p>
+        <h3>Transformer</h3>
+        <p>Discover how attention mechanisms replaced recurrence entirely.</p>
+      </div>
+      <a routerLink="/models/transformer" class="btn btn--primary">Explore Transformer →</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+.playground {
+  &__header { background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: var(--space-xl) 0; }
+  &__body { display: grid; grid-template-columns: 280px 1fr; gap: var(--space-xl); padding: var(--space-xl) 0; align-items: start; @media (max-width:900px) { grid-template-columns:1fr; } }
+  &__viz { display: flex; flex-direction: column; gap: var(--space-lg); }
+  &__output-card { padding: var(--space-xl); min-height: 160px; display: flex; flex-direction: column; gap: var(--space-md); }
+  &__code { grid-column: 1 / -1; }
+}
+.back-link { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; display: block; margin-bottom: var(--space-xs); &:hover { color: var(--accent-primary); } }
+.output-text { font-family: var(--font-mono); color: var(--accent-secondary); font-size: 0.95rem; line-height: 1.8; }
+.spinner { width: 32px; height: 32px; border: 3px solid var(--border-color); border-top-color: var(--accent-primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

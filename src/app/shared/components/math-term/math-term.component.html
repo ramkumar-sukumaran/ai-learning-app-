@@ -1,0 +1,22 @@
+<span class="math-term"
+      [class.math-term--expert]="complexity.isExpert()"
+      [class.math-term--pinned]="pinned()"
+      (mouseenter)="hovered.set(true)"
+      (mouseleave)="hovered.set(false)"
+      (click)="togglePin()"
+      [attr.aria-expanded]="showPopover"
+      [attr.tabindex]="complexity.isExpert() ? 0 : -1"
+      (keydown.enter)="togglePin()"
+      role="button">
+
+  <ng-content></ng-content>
+
+  @if (showPopover) {
+    <span class="math-term__popover" role="tooltip">
+      @if (label) {
+        <span class="math-term__popover-label">{{ label }}</span>
+      }
+      <span class="math-term__popover-latex" [innerHTML]="renderedLatex"></span>
+    </span>
+  }
+</span>

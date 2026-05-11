@@ -1,0 +1,52 @@
+<section class="model-hero" style="--hero-accent:#fbbf24">
+  <div class="container model-hero__inner">
+    <div>
+      <span class="badge badge--primary">Generative</span>
+      <h1>GAN — Generative Adversarial Network</h1>
+      <p class="model-hero__tagline">A forger and a detective, locked in competition.</p>
+      <div class="model-hero__ctas">
+        <a routerLink="/playground/gan" class="btn btn--primary">Open Playground →</a>
+        <a routerLink="/" class="btn btn--ghost">← All Models</a>
+      </div>
+    </div>
+    <div class="model-hero__icon" aria-hidden="true">🎨</div>
+  </div>
+</section>
+
+<section class="section steps-section">
+  <div class="container">
+    <h2>How a GAN Works</h2>
+    <div class="steps-list">
+      @for (step of steps; track step.stepNumber) {
+        <app-step-card [stepNumber]="step.stepNumber" [title]="step.title"
+          [beginnerText]="step.beginnerText" [expertText]="step.expertText"
+          [whyItMatters]="step.whyItMatters"
+          [mathLatex]="step.mathLatex || ''"
+          [mathLabel]="step.mathLabel || 'Formula'">
+        </app-step-card>
+      }
+    </div>
+  </div>
+</section>
+
+@if (complexity.isExpert()) {
+  <section class="section code-section">
+    <div class="container">
+      <h2>Code Example</h2>
+      <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+    </div>
+  </section>
+}
+
+<section class="section next-section">
+  <div class="container">
+    <div class="next-card glass-card">
+      <div>
+        <p class="next-card__label">Next Model</p>
+        <h3>Autoencoder</h3>
+        <p>Learn how to compress and reconstruct data using a bottleneck architecture.</p>
+      </div>
+      <a routerLink="/models/autoencoder" class="btn btn--primary">Explore Autoencoder →</a>
+    </div>
+  </div>
+</section>

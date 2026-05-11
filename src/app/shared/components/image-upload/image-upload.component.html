@@ -1,0 +1,58 @@
+<section class="upload" aria-label="Image upload panel">
+  @if (!preview()) {
+    <!-- Drop zone -->
+    <div class="upload__dropzone"
+         [class.upload__dropzone--active]="dragging()"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave()"
+         (drop)="onDrop($event)"
+         role="button"
+         tabindex="0"
+         aria-label="Drag and drop an image here or click to browse"
+         (keydown.enter)="fileInput.click()">
+
+      <div class="upload__icon" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </div>
+
+      <p class="upload__hint">
+        <strong>Drag &amp; drop</strong> an image here, or
+        <label class="upload__browse" (click)="$event.stopPropagation()">
+          browse
+          <input #fileInput type="file" [accept]="accept" (change)="onFileInput($event)" hidden>
+        </label>
+      </p>
+      <p class="upload__meta">JPG, PNG, WebP &mdash; max {{ maxSizeMb }}MB</p>
+
+      @if (error()) {
+        <p class="upload__error" role="alert">{{ error() }}</p>
+      }
+    </div>
+  } @else {
+    <!-- Preview + run -->
+    <div class="upload__preview">
+      <div class="upload__preview-img-wrap">
+        <img [src]="preview()!" [alt]="'Uploaded image for ' + modelLabel" class="upload__preview-img">
+        <button class="upload__clear" (click)="clear()" aria-label="Remove image">✕</button>
+      </div>
+
+      <div class="upload__preview-meta">
+        <p class="upload__file-name">{{ file()?.name }}</p>
+        <p class="upload__file-size">{{ (file()!.size / 1024 / 1024).toFixed(2) }} MB</p>
+
+        <button class="btn btn--primary upload__run-btn"
+                [disabled]="!canRun()"
+                (click)="onRun()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          {{ runLabel }}
+        </button>
+      </div>
+    </div>
+  }
+</section>

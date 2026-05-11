@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npx @angular/cli build --configuration production",
+  "outputDirectory": "dist/ai-learning-app/browser",
+  "installCommand": "npm install",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

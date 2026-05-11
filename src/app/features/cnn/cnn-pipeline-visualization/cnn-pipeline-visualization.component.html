@@ -1,0 +1,26 @@
+<div class="pipeline">
+  <div class="pipeline__grid">
+    @for (step of stepMeta; track step.n) {
+      <div class="pipeline-step">
+        <!-- Step header -->
+        <div class="pipeline-step__header">
+          <span class="pipeline-step__num">{{ step.n }}</span>
+          <span class="pipeline-step__name">{{ step.name }}</span>
+        </div>
+
+        <!-- Animated canvas -->
+        <canvas #pipeCanvas class="pipeline-step__canvas"
+                [attr.aria-label]="'Step ' + step.n + ': ' + step.name + ' visualization'">
+        </canvas>
+
+        <!-- Description -->
+        <p class="pipeline-step__desc">{{ step.desc }}</p>
+      </div>
+
+      <!-- Arrow connector between steps -->
+      @if (!$last) {
+        <div class="pipeline-arrow" aria-hidden="true">›</div>
+      }
+    }
+  </div>
+</div>

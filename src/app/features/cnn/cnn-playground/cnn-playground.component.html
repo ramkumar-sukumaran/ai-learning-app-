@@ -1,0 +1,117 @@
+<div class="playground">
+  <!-- Header -->
+  <div class="playground__header">
+    <div class="container playground__header-inner">
+      <div>
+        <a routerLink="/models/cnn" class="playground__back">← CNN Model</a>
+        <h1 class="playground__title">CNN Playground</h1>
+        <p class="playground__subtitle">Tune architecture parameters, upload an image, and classify it live with MobileNet v2.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="container playground__body">
+    <!-- Param sidebar -->
+    <app-playground-param-panel
+      [params]="params()"
+      (paramChange)="onParamChange($event)"
+      (reset)="onReset()"
+      (run)="onRun()">
+    </app-playground-param-panel>
+
+    <!-- Right column: viz + upload + results -->
+    <div class="playground__viz">
+
+      <!-- Convolution animation -->
+      <div class="playground__viz-card glass-card">
+        <p class="playground__viz-title">Convolution Animation</p>
+        <app-cnn-conv-animation label="CNN playground convolution animation"></app-cnn-conv-animation>
+      </div>
+
+      <!-- Image upload + inference -->
+      <div class="playground__viz-card glass-card">
+        <p class="playground__viz-title">Live Image Classification</p>
+        <div class="playground__infer-layout">
+          <app-image-upload
+            modelLabel="CNN"
+            runLabel="Classify Image"
+            (fileSelected)="onFileSelected($event)"
+            (runClicked)="inference.classify($event.dataUrl)">
+          </app-image-upload>
+
+          <!-- Results panel -->
+          <div class="infer-panel">
+            @switch (inference.state()) {
+              @case ('loading-model') {
+                <div class="infer-panel__loading">
+                  <div class="spinner"></div>
+                  <div>
+                    <p>Loading MobileNet v2&hellip;</p>
+                    <p class="infer-panel__hint">Downloading weights (~16 MB, cached after first run)</p>
+                  </div>
+                </div>
+              }
+              @case ('running') {
+                <div class="infer-panel__loading">
+                  <div class="spinner"></div>
+                  <p>Classifying with {{ inference.backendName() || 'TF.js' }}&hellip;</p>
+                </div>
+              }
+              @case ('done') {
+                <div class="infer-panel__result">
+                  <div class="infer-panel__result-header">
+                    <span class="badge badge--success">Top 5 Predictions</span>
+                    <span class="infer-backend">{{ inference.backendName() }}</span>
+                  </div>
+                  <ul class="pred-list">
+                    @for (pred of inference.predictions(); track pred.className) {
+                      <li class="pred-item">
+                        <div class="pred-item__header">
+                          <span class="pred-item__label">{{ pred.className }}</span>
+                          <span class="pred-item__pct">{{ (pred.probability * 100).toFixed(1) }}%</span>
+                        </div>
+                        <div class="pred-item__bar-bg">
+                          <div class="pred-item__bar"
+                               [style.width.%]="pred.probability * 100"
+                               [class.pred-item__bar--top]="$first">
+                          </div>
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                  <p class="infer-credit">MobileNet v2 &middot; TF.js &middot; runs in your browser</p>
+                </div>
+              }
+              @case ('error') {
+                <div class="infer-panel__error">
+                  <span>&#9888;</span>
+                  <div>
+                    <p class="infer-panel__error-msg">{{ inference.errorMsg() }}</p>
+                    <p class="infer-panel__hint">Try a smaller image, or check WebGL is enabled.</p>
+                  </div>
+                </div>
+              }
+              @default {
+                <div class="infer-panel__empty">
+                  <span class="infer-panel__empty-icon">&#128444;</span>
+                  <p>Upload an image and click <strong>Classify Image</strong> to run MobileNet v2.</p>
+                </div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Code preview (Expert only) -->
+    @if (complexity.isExpert()) {
+      <div class="playground__code">
+        <h3>Live Code Preview</h3>
+        <p class="playground__code-hint">Updates automatically as you adjust parameters.</p>
+        <app-code-snippet [tabs]="codeTabs"></app-code-snippet>
+      </div>
+    }
+  </div>
+</div>
